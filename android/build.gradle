@@ -1,7 +1,7 @@
 buildscript {
   ext.HealthConnectPro = [
     kotlinVersion: "2.0.21",
-    minSdkVersion: 24,
+    minSdkVersion: 26,
     compileSdkVersion: 36,
     targetSdkVersion: 36
   ]
@@ -64,4 +64,5 @@ android {
 
 dependencies {
   implementation "com.facebook.react:react-android"
+  implementation "androidx.health.connect:connect-client:1.2.0-alpha02"
 }

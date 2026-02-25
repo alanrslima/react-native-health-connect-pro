@@ -1,12 +1,18 @@
-import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-health-connect-pro';
-
-const result = multiply(3, 7);
+import { useState } from 'react';
+import { Text, View, StyleSheet, Button } from 'react-native';
+import { getAvailability } from 'react-native-health-connect-pro';
 
 export default function App() {
+  const [availability, setAvailability] = useState('');
+
+  function onPressButton() {
+    getAvailability().then(setAvailability).catch(console.error);
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Text>availability: {availability}</Text>
+      <Button title="Check" onPress={onPressButton} />
     </View>
   );
 }
